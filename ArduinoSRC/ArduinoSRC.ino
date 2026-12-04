@@ -8,7 +8,7 @@ const char* mqtt_server = "192.168.0.2";
 
 const int buzzer = 16;
 const int analGas = 34;
-const int digiGas = 27;
+const int dht11 = 27;
 
 const unsigned long SENSE_INTERVAL = 2500; // ms
 const unsigned long NET_INTERVAL  = 5000;  // ms
@@ -21,7 +21,7 @@ PubSubClient client(espClient);
 // Nilai sensor terakhir: sensing tetap jalan walau WiFi mati,
 // nilainya dipakai blok publish begitu koneksi kembali.
 static int inputAnalGas = 0;
-static int inputDigiGas = 0;
+static int inputDht11 = 0;
 static const char* status = "good";
 
 void setup() {
@@ -30,7 +30,7 @@ void setup() {
 
   pinMode(buzzer, OUTPUT);
   pinMode(analGas, INPUT);
-  pinMode(digiGas, INPUT);
+  pinMode(dht11, INPUT);
 
   client.setServer(mqtt_server, 1883);
 
@@ -47,10 +47,10 @@ void loop() {
     lastSense = millis();
 
     inputAnalGas = analogRead(analGas);
-    inputDigiGas = digitalRead(digiGas);
+    inputDht11 = digitalRead(dht11);
 
     Serial.print("Anal Gas:"); Serial.println(inputAnalGas);
-    Serial.print("Digi Gas:"); Serial.println(inputDigiGas);
+    Serial.print("Dht11 Gas:"); Serial.println(inputDht11);
 
     if (inputAnalGas > GAS_THRESHOLD) {
       status = "bad";
